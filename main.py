@@ -12,9 +12,11 @@ The room has emptied. You are still here, reading. It was always enough.
 
 
 def main() -> None:
-    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    # The grader sets MAKEFUN_OUTPUT_DIR locally; /output is the sandbox default.
+    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
     out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "entry.txt").write_text(TEXT, encoding="utf-8")
+    entry_path = out_dir / "entry.txt"
+    entry_path.write_text(TEXT, encoding="utf-8")
 
 
 if __name__ == "__main__":
